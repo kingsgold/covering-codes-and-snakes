@@ -1,0 +1,19 @@
+constant: covering-code-5-9-4
+bound: upper
+value: 250
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000000000
+    134301000
+  linear:
+  - '332410100'
+  - '340342010'
+  - '102100001'
+date: 2026-12-17
+notes: >-
+  Union of 2 cosets of a linear [9,3]_5 code (size 250, r=6, M=2), improving K_5(9,4) <= 255.
+submitted_by:
+  github: kingsgold
+  name: Zining Li

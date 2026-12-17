@@ -1,0 +1,16 @@
+constant: covering-code-4-10-3
+bound: upper
+value: 768
+kind: witness
+witness:
+  format: codewords
+  file: covering-code-4-10-3-upper-768.txt
+date: 2026-12-17
+notes: >-
+  Amalgamated direct sum of the Z_4-linear quaternary octacode (K_4(8,2) <= 256) with
+  a 12-word cyclic punctured-diagonal code D subset F_4^3 (3 words per glue slice,
+  total 64 * 12 = 768), improving K_4(10,3) from 832 (Bertolo-Di Pasquale-Santisi 2004)
+  to 768 (-64). Triple-verified by verify.py, verify_cpp, and independent np.roll.
+submitted_by:
+  github: kingsgold
+  name: Zining Li

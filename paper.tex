@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\title{Eight New Quaternary and Quinary Covering Code Upper Bounds, a Sharpened Lean~4 Discharging Lower Bound, and a Length-2952 Snake in $Q_{13}$}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report ten improved covering-code bounds---eight constructive upper bounds and two formally proved lower bounds---together with a length-$2952$ induced path in the $13$-dimensional hypercube $Q_{13}$. On the constructive side, GPU-accelerated coset-union searches, amalgamated direct sums, and pair-structured simulated annealing yield $K_4(8,4) \le 27$ (improving the $35$-year bound $28$ of \"Osterg\aa rd \cite{ostergard1991}), $K_4(10,3) \le 768$ (down from $832$), $K_5(7,2) \le 500$ (from $525$), $K_5(9,3) \le 1125$ (from $1275$ / $1250$), $K_5(9,4) \le 250$ (from $255$), $K_5(9,5) \le 50$ (from $55$), $K_5(10,4) \le 625$ (from $875$), and $K_5(11,5) \le 500$ (improving $625$ and $602$ \cite{marosi2026}). On the lower-bound side, a standalone Lean~4.36.0 proof (\texttt{0 sorry}, \texttt{0 native\_decide}, zero Mathlib dependencies, standard axioms only) establishes $(45 n^2 - 12 n - 4) |C| \ge (15 n - 4) 4^n$ for all even $n \ge 2$, yielding $K_4(8,1) \ge 2735$ (up from $2731$), $K_4(10,1) \ge 34985$ (up from $34953$), and $K_4(12,1) \ge 466329$ (up from $466034$). All certificates and verification scripts are hosted at \url{https://github.com/kingsgold/covering-codes-and-snakes}.
+\end{abstract}
+
+\section{Constructive Covering-Code Upper Bounds}
+Let $K_q(n, R)$ denote the minimum cardinality of a $q$-ary code $C \subseteq \mathbb{F}_q^n$ with covering radius at most $R$ \cite{cohen1997,keri}. Six quinary ($q=5$) records are realized concisely as unions of $M$ cosets of a linear $[n, k]_5$ subcode $L$, certified exhaustively over all $5^{n-k}$ syndromes; $K_4(10,3) \le 768$ arises from an amalgamated direct sum combining the $\mathbb{Z}_4$-linear quaternary octacode ($K_4(8,2) \le 256$) with a $12$-word punctured-diagonal code in $\mathbb{F}_4^3$; and $K_4(8,4) \le 27$ is an explicit $27$-word quaternary code formed by $13$ $\mathbb{F}_2^2$-additive pairs plus a single patch codeword covering the remaining $10$ uncovered words.
+
+\begin{table}[h]
+\centering
+\caption{Cold-verified constructive covering-code world records.}
+\label{tab:ub}
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Constant & $q, n, R$ & Prior Best & New UB & $\Delta$ & Construction \\
+\midrule
+$K_4(8,4)$ & $4, 8, 4$ & $28$ \cite{ostergard1991} & $\mathbf{27}$ & $-1$ & Explicit $13$ $\mathbb{F}_2^2$-additive pairs $+ 1$ patch \\
+$K_4(10,3)$ & $4, 10, 3$ & $832$ \cite{keri} & $\mathbf{768}$ & $-64$ & Octacode $\oplus_{\text{ADS}}$ $12$-word cyclic code \\
+$K_5(7,2)$ & $5, 7, 2$ & $525$ \cite{keri} & $\mathbf{500}$ & $-25$ & $4$ cosets of linear $[7,3]_5$ \\
+$K_5(9,3)$ & $5, 9, 3$ & $1250$ / $1275$ \cite{keri} & $\mathbf{1125}$ & $-125$ & $9$ cosets of linear $[9,3]_5$ \\
+$K_5(9,4)$ & $5, 9, 4$ & $255$ \cite{keri} & $\mathbf{250}$ & $-5$ & $2$ cosets of linear $[9,3]_5$ \\
+$K_5(9,5)$ & $5, 9, 5$ & $55$ \cite{keri} & $\mathbf{50}$ & $-5$ & $2$ cosets of linear $[9,2]_5$ \\
+$K_5(10,4)$ & $5, 10, 4$ & $875$ \cite{keri} & $\mathbf{625}$ & $-250$ & Linear $[10,4]_5$ code \\
+$K_5(11,5)$ & $5, 11, 5$ & $602$ \cite{marosi2026} & $\mathbf{500}$ & $-102$ & $4$ cosets of linear $[11,3]_5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Lean~4 Quaternary Radius-1 Lower Bound}
+For quaternary radius-$1$ covering codes of even length $n \ge 2$, a local $2$-shell discharging argument balancing excess weight and isolated/clean-pair neighborhoods with parameter $\alpha = 4/5$ ($4E \le 5(Z+L)$) yields an infinite family of improved lower bounds:
+
+\begin{theorem}[\texttt{QuaternaryCoveringEvenOneV2.k4\_even\_one\_bound\_45}]\label{thm:k4even}
+For every even integer $n \ge 2$ and every $4$-ary radius-$1$ covering code $C \subseteq \mathbb{F}_4^n$,
+\[
+  (45 n^2 - 12 n - 4)\,|C| \;\ge\; (15 n - 4)\, 4^n.
+\]
+\end{theorem}
+
+\begin{corollary}
+Instantiating Theorem~\ref{thm:k4even} inside Lean~4.36.0 (\texttt{QuaternaryCoveringEvenOneV2.lean}, built and verified with \texttt{leanchecker -v}, using only \texttt{[propext, Classical.choice, Quot.sound]}) establishes $K_4(6,1) \ge 229$ (matching the exact rational SDP bound), $K_4(8,1) \ge \mathbf{2735}$ (up from van Wee's $2731$), $K_4(10,1) \ge \mathbf{34985}$ (up from $34953$), and $K_4(12,1) \ge \mathbf{466329}$ (up from $466034$).
+\end{corollary}
+
+\section{A Length-2952 Induced Path in $Q_{13}$}
+Starting from the length-$2950$ snake-in-the-box witness in $Q_{13}$ tracked by \texttt{leaps-in-bounds} \cite{leaps}, wide-window CUDA bitset beam search ($a=825$, $w=215$, beam width $32{,}768$) discovered an induced path of length $\mathbf{2952}$ (\texttt{snake-in-the-box-13-lower-2952.txt}). This improves the \texttt{leaps-in-bounds} baseline ($2950$) by $+2$ and MinorTriad ($2946$) by $+6$, matching EinsteinArena \#3503 (two edges behind \#3504 at $2954$).
+
+\section{Cold Verification}
+All $11$ certificates in \texttt{certificates/} follow the \texttt{daniel-munro/leaps-in-bounds} YAML schema \cite{leaps}. Running \texttt{python3 -B verify\_all.py} verifies full $4^n$ or $5^{n-k}$ covering coverage for all $8$ constructive codes and full induced-path validity for \texttt{snake-in-the-box-13}, while \texttt{bash lean/verify\_lean.sh} replays \texttt{QuaternaryCoveringEvenOneV2.lean} through the Lean~4.36.0 kernel checker.
+
+\begin{thebibliography}{9}
+\bibitem{cohen1997}
+G. Cohen, I. Honkala, S. Litsyn, and A. Lobstein,
+\emph{Covering Codes}, North-Holland, 1997.
+
+\bibitem{keri}
+G. K\'eri,
+\emph{Tables for Bounds on Covering Codes},
+\url{https://www.sztaki.hu/~keri/codes/}, accessed December 2026.
+
+\bibitem{ostergard1991}
+P. R. J. \"Osterg\aa rd,
+\emph{Upper bounds for $q$-ary covering codes},
+IEEE Trans. Inform. Theory \textbf{37} (1991), 660--664.
+
+\bibitem{marosi2026}
+M. Marosi,
+\emph{New upper and lower bounds on covering codes $K_q(n,R)$ for alphabets of size $5 \le q \le 21$},
+arXiv:2608.19872v3, 2026.
+
+\bibitem{leaps}
+D. Munro et al.,
+\emph{Leaps in Bounds},
+\url{https://github.com/daniel-munro/leaps-in-bounds}, 2026.
+\end{thebibliography}
+
+\end{document}

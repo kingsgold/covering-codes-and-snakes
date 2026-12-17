@@ -1,0 +1,105 @@
+{
+  "status": "VERIFIED_ALL_PASS",
+  "counts": {
+    "covering_ub": 8,
+    "snake_lb": 1,
+    "lean_lb": 2,
+    "total": 11
+  },
+  "certificates": {
+    "covering-code-4-10-1-lower-34985.yml": {
+      "type": "lean",
+      "file": "lean/QuaternaryCoveringEvenOneV2.lean",
+      "theorem": "QuaternaryCoveringEvenOneV2.k4_10_1_lower",
+      "value": 34985
+    },
+    "covering-code-4-10-3-upper-768.yml": {
+      "mode": "explicit_q4",
+      "q": 4,
+      "n": 10,
+      "R": 3,
+      "size": 768,
+      "covered": 1048576
+    },
+    "covering-code-4-8-1-lower-2735.yml": {
+      "type": "lean",
+      "file": "lean/QuaternaryCoveringEvenOneV2.lean",
+      "theorem": "QuaternaryCoveringEvenOneV2.k4_8_1_lower",
+      "value": 2735
+    },
+    "covering-code-4-8-4-upper-27.yml": {
+      "mode": "explicit_q4",
+      "q": 4,
+      "n": 8,
+      "R": 4,
+      "size": 27,
+      "covered": 65536
+    },
+    "covering-code-5-10-4-upper-625.yml": {
+      "mode": "linear_coset_union",
+      "q": 5,
+      "n": 10,
+      "R": 4,
+      "k": 4,
+      "cosets": 1,
+      "size": 625,
+      "syndromes": 15625
+    },
+    "covering-code-5-11-5-upper-500.yml": {
+      "mode": "linear_coset_union",
+      "q": 5,
+      "n": 11,
+      "R": 5,
+      "k": 3,
+      "cosets": 4,
+      "size": 500,
+      "syndromes": 390625
+    },
+    "covering-code-5-7-2-upper-500.yml": {
+      "mode": "linear_coset_union",
+      "q": 5,
+      "n": 7,
+      "R": 2,
+      "k": 3,
+      "cosets": 4,
+      "size": 500,
+      "syndromes": 625
+    },
+    "covering-code-5-9-3-upper-1125.yml": {
+      "mode": "linear_coset_union",
+      "q": 5,
+      "n": 9,
+      "R": 3,
+      "k": 3,
+      "cosets": 9,
+      "size": 1125,
+      "syndromes": 15625
+    },
+    "covering-code-5-9-4-upper-250.yml": {
+      "mode": "linear_coset_union",
+      "q": 5,
+      "n": 9,
+      "R": 4,
+      "k": 3,
+      "cosets": 2,
+      "size": 250,
+      "syndromes": 15625
+    },
+    "covering-code-5-9-5-upper-50.yml": {
+      "mode": "linear_coset_union",
+      "q": 5,
+      "n": 9,
+      "R": 5,
+      "k": 2,
+      "cosets": 2,
+      "size": 50,
+      "syndromes": 78125
+    },
+    "snake-in-the-box-13-lower-2952.yml": {
+      "type": "snake",
+      "n": 13,
+      "length": 2952,
+      "vertices": 2953
+    }
+  }
+}

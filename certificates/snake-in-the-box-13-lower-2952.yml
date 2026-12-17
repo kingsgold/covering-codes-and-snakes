@@ -1,0 +1,16 @@
+constant: snake-in-the-box-13
+bound: lower
+value: 2952
+kind: witness
+witness:
+  format: transitions
+  file: snake-in-the-box-13-lower-2952.txt
+date: 2026-12-17
+notes: >-
+  Wide-window (a=825, w=215, forward) CUDA 512-bit bitset-BFS beam search (beam=32768)
+  starting from leaps-in-bounds snake-in-the-box-13-lower-2950. Beats leaps-in-bounds
+  2950 and MinorTriad 2946; ties EinsteinArena #3503 (2952; leaderboard #3504 is 2954).
+  Dual-verified by verify.py and verify_cpp.
+submitted_by:
+  github: kingsgold
+  name: Zining Li

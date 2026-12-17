@@ -1,0 +1,27 @@
+constant: covering-code-4-8-1
+bound: lower
+value: 2735
+kind: lean
+lean:
+  file: lean/QuaternaryCoveringEvenOneV2.lean
+  module: QuaternaryCoveringEvenOneV2
+  theorem: QuaternaryCoveringEvenOneV2.k4_8_1_lower
+date: 2026-12-17
+notes: >-
+  Standalone pure Lean 4.36.0 proof (zero Mathlib dependency, zero sorry,
+  zero native_decide; #print axioms: [propext, Classical.choice, Quot.sound])
+  over duplicate-free lists C : List (Fin n -> Fin 4) (directly isomorphic
+  to Finset (Fin n -> Fin 4) in LeapsInBounds.CoveringCode.LowerBound 4 n R k
+  via Finset.toList). Sharpens r03's alpha = 2/3 bound to alpha = 4/5
+  (4 E <= 5 (Z + L)) via three refinements: (1) c in C with exc(c) = 1 has at
+  most kw(c) - 2 Case-4 neighbors (the two other words on {c, c'} are adjacent
+  in U1, so kw >= 1); (2) Case-6b clean pairs with exc(pairOpp w) = 2 split
+  charge (1/3 to pairOpp w, 2/3 to Vz); (3) no x in Vz with H(x) = 3 can be
+  adjacent to two distinct single-Vz Case-6a1 clean pairs (would force a third
+  codeword adjacent to pairOpp w1, contradicting exc(pairOpp w1) = 1). Yields
+  (45 n^2 - 12 n - 4) |C| >= (15 n - 4) 4^n for all even n >= 2. At n = 8 this
+  gives K_4(8, 1) >= 2735 (+4 over 2731 van Wee / Keri / leaps-in-bounds, +1
+  over r03 2734).
+submitted_by:
+  github: kingsgold
+  name: Zining Li

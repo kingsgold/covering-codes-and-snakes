@@ -1,0 +1,19 @@
+constant: covering-code-5-10-4
+bound: upper
+value: 625
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000000
+  linear:
+  - '0414141000'
+  - '3342030100'
+  - '1012220010'
+  - '1241400001'
+date: 2026-12-17
+notes: >-
+  Union of 1 cosets of a linear [10,4]_5 code (r=6, M=1, size 625), dual-verified by verify.py and verify_cpp.
+submitted_by:
+  github: kingsgold
+  name: Zining Li

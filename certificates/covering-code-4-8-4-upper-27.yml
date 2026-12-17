@@ -1,0 +1,45 @@
+constant: covering-code-4-8-4
+bound: upper
+value: 27
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00311030
+    00312112
+    01000203
+    01223232
+    02122021
+    02312312
+    03133120
+    10000131
+    10231323
+    11120210
+    11303221
+    12013133
+    13002332
+    13232001
+    20023300
+    21111202
+    21332233
+    22201110
+    23020022
+    23210311
+    30100131
+    30103013
+    31031211
+    31212220
+    32100331
+    32330002
+    33321103
+date: 2026-12-17
+notes: >-
+  Explicit 27-word quaternary radius-4 covering code of length 8 (13 F_2^2-additive
+  pairs {s, s^v} with wt(v)=6 leaving 5 quotient pairs = 10 uncovered words, all
+  covered by 1 single patch codeword), found in 7.6s by pair-structured SA
+  (r05/cov_gpu/k4_8_4_27.cpp). Triple-verified by verify.py, tools/verify_cpp,
+  and tools/triple_verify_cov.py (np.roll). Improves upon 28 (Ostergard 1991 /
+  Keri / leaps-in-bounds) by -1.
+submitted_by:
+  github: kingsgold
+  name: Zining Li

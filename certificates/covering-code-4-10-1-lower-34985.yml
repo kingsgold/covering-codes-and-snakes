@@ -1,0 +1,21 @@
+constant: covering-code-4-10-1
+bound: lower
+value: 34985
+kind: lean
+lean:
+  file: lean/QuaternaryCoveringEvenOneV2.lean
+  module: QuaternaryCoveringEvenOneV2
+  theorem: QuaternaryCoveringEvenOneV2.k4_10_1_lower
+date: 2026-12-17
+notes: >-
+  Standalone pure Lean 4.36.0 proof (zero Mathlib dependency, zero sorry,
+  zero native_decide; #print axioms: [propext, Classical.choice, Quot.sound])
+  over duplicate-free lists C : List (Fin n -> Fin 4) (directly isomorphic
+  to Finset (Fin n -> Fin 4) in LeapsInBounds.CoveringCode.LowerBound 4 n R k
+  via Finset.toList). Proves (45 n^2 - 12 n - 4) |C| >= (15 n - 4) 4^n for all
+  even n >= 2 via the alpha = 4/5 local 2-shell discharging inequality
+  4 E <= 5 (Z + L). At n = 10 this gives K_4(10, 1) >= 34985 (+32 over 34953
+  van Wee / Keri / leaps-in-bounds, +5 over r03 34980).
+submitted_by:
+  github: kingsgold
+  name: Zining Li

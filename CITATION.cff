@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use these verified covering codes, snake-in-the-box witness, or Lean 4 bounds, please cite this repository."
+title: "Eight New Quaternary and Quinary Covering Code Upper Bounds, a Sharpened Lean 4 Discharging Lower Bound, and a Length-2952 Snake in Q13"
+authors:
+  - family-names: "Li"
+    given-names: "Zining"
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/kingsgold/covering-codes-and-snakes"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-17"
+keywords:
+  - covering codes
+  - snake-in-the-box
+  - hypercube
+  - discharging method
+  - Lean 4

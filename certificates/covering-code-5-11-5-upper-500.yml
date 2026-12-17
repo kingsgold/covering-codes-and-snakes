@@ -1,0 +1,23 @@
+constant: covering-code-5-11-5
+bound: upper
+value: 500
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000
+    00221233000
+    42314410000
+    00113344000
+  linear:
+  - '32113201100'
+  - '24410223010'
+  - '44232343001'
+date: 2026-12-17
+notes: >-
+  Union of 4 cosets of a linear [11,3]_5 code (r=8, M=4, size 500), triple-verified
+  by verify.py, tools/verify_cpp, and tools/triple_verify_cov.py (np.roll, 0/390625 uncovered).
+  Improves upon 625 (Bhandari-Durairajan 1996 / Keri) and 602 (Marosi 2026, arXiv:2608.19872v3).
+submitted_by:
+  github: kingsgold
+  name: Zining Li

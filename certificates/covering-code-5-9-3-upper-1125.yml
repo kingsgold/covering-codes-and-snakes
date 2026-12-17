@@ -1,0 +1,28 @@
+constant: covering-code-5-9-3
+bound: upper
+value: 1125
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000000000
+    222031000
+    210322000
+    203113000
+    420144000
+    132414000
+    044340000
+    101332000
+    431304000
+  linear:
+  - '440200100'
+  - '323333010'
+  - '241404001'
+date: 2026-12-17
+notes: >-
+  Union of 9 cosets of a linear [9,3]_5 code (r=6, M=9, size 1125), triple-verified
+  by verify.py, tools/verify_cpp, and tools/triple_verify_cov.py (np.roll, 0/15625 uncovered).
+  Improves upon 1275 (Bhandari-Durairajan 1996 / Keri / leaps-in-bounds) and 1250 (Quantavane).
+submitted_by:
+  github: kingsgold
+  name: Zining Li

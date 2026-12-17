@@ -1,0 +1,5 @@
+# Verification & Audit Summary
+
+1. **Zero-Dependency Replay (`verify_all.py`)**: Independently verified all 8 covering-code upper bounds (`K_4(8,4)<=27` over $4^8$, `K_4(10,3)<=768` over $4^{10}$, and all 6 linear coset-union `q=5` codes over $5^{n-k}$ syndromes) and `snake-in-the-box-13` (`2952` edges, `2953` distinct vertices, zero chords).
+2. **Standalone Lean `v4.36.0` Replay (`checks/lean_check.txt`)**: `lean/QuaternaryCoveringEvenOneV2.lean` contains `0` forbidden tokens (`sorry`, `admit`, `native_decide`, `axiom`, `unsafe`, `implemented_by`, `extern`), builds standalone without Mathlib, passes `leanchecker -v`, and uses only standard axioms `[propext, Classical.choice, Quot.sound]`.
+3. **Triple-Engine & Literature Hygiene**: Prior to packaging, all 11 records passed `verify.py`, independent C++ `verify_cpp`, and NumPy `np.roll` cross-checks, and were screened against `daniel-munro/leaps-in-bounds`, Kéri's tables, `arXiv:2610.03760`, `arXiv:2608.19872v3`, `arXiv:2504.01932`, Hashimoto (2026), MinorTriad, and EinsteinArena.
