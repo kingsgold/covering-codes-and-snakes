@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\word}[1]{\texttt{#1}}
+\title{Four covering bounds, local repair costs, and a 5870-edge induced path in the 14-cube}
+\author{Zining Li\\\small Independent Researcher}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give explicit codes proving $K_4(10,4)\le192$, $K_5(11,4)\le2500$,
+$K_5(9,4)\le247$ and $K_5(10,5)\le155$. Two of the length-nine codes
+have different distance distributions. For the 155-word code we determine
+the cost of repairing 28 specified deletions of translation orbits. We also
+give an induced path with 5870 edges in the 14-cube. Finite computations
+check coverage, weight maxima and the path. Lean checks the counting
+arguments and the assignment of the listed residual words to patch centres.
+Global optimality remains open in this work. We make no priority claim.
+\end{abstract}
+
+\section{The bounds and their certificates}
+
+For an alphabet of size $q$, let $d(x,y)$ count unequal coordinates
+\cite{hamming}. Write $d(x,C)=\min_{c\in C}d(x,c)$ and let $K_q(n,R)$
+be the least size of a set $C$ for which $d(x,C)\le R$ for every word of
+length $n$. For background on covering bounds over larger alphabets, see
+K\'eri and \"Osterg\aa rd~\cite{keri}. We use a \emph{fixed set} or
+\emph{prefix} to mean centres that must remain in the code, not initial
+coordinates of a word.
+
+\begin{theorem}\label{thm:cover}
+The five codes in Table~\ref{tab:codes} have the indicated sizes and
+covering radii. The two codes marked A and B are inequivalent under
+Hamming isometries.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Code & $q$ & $n$ & $R$ & $|C|$ & Words tested\\
+\midrule
+Three cosets & 4 & 10 & 4 & 192 & 1,048,576\\
+Four cosets & 5 & 11 & 4 & 2500 & 48,828,125\\
+A & 5 & 9 & 4 & 247 & 1,953,125\\
+B & 5 & 9 & 4 & 247 & 1,953,125\\
+Six extra orbits & 5 & 10 & 5 & 155 & 9,765,625\\
+\bottomrule
+\end{tabular}
+\caption{A row counts the full ambient space, including the centres.}
+\label{tab:codes}
+\end{table}
+
+\paragraph{Two coset constructions.}
+For each row below, take the linear span $G$ of the listed generators
+and put $C=\bigcup_{t\in\F_q^*}(G+tv)$. The quaternary symbols
+$0,1,2,3$ stand for $0,1,a,a+1$ with $a^2=a+1$. Thus quaternary
+addition is bitwise exclusive or on two bits. The quinary arithmetic is
+modulo five, coordinate by coordinate.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$q$ & Generators of $G$ & $v$\\
+\midrule
+4 & \word{1121202100}, \word{0110012010}, \word{0001111001} & \word{0002311000}\\
+5 & \word{10030141111}, \word{01030224132} & \word{00010143122}\\
+  & \word{00120214310}, \word{00001402323} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $q=4$ the last three coordinates give an identity matrix and vanish
+on $v$. For $q=5$ the pivot coordinates are $1,2,3,5$, and again $v$
+vanishes there. In each case $v\ne0$, so the cosets are distinct.
+Their sizes give $3\cdot4^3=192$ and $4\cdot5^4=2500$.
+
+There is a short way to test a direction before expanding the code.
+In the quotient by $G$, mark the classes outside the image of the
+radius-four ball about zero. On each affine line parallel to the class
+of $v$, a point is uncovered precisely when all the other points of that
+line are marked. Indeed, subtracting each $tv$ with $t\ne0$ visits those
+points once each. Thus at least two unmarked points on every such line
+suffice. The final checks below do not use this quotient test.
+
+\paragraph{Length nine.}
+Write $u=\word{322032210}$ and $h=\word{434421401}$. Start with all
+translates of the following nine words by $\langle u,h\rangle$:
+\begin{center}\ttfamily
+000000000\quad 104203200\quad 420024200\\
+143420200\quad 004121000\quad 403431300\\
+133201400\quad 203140200\quad 112313400.
+\end{center}
+Add the three translates of $\langle h\rangle$ represented by
+\word{313003000}, \word{204013030} and \word{412031440}.
+The last two coordinates distinguish the coefficients of $u,h$.
+Enumeration gives $9\cdot25+3\cdot5=240$ distinct words. Both codes use
+these 240 words. Complete them with the following respective sets:
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+A & \word{110002210 044423111 423344012 211133344}\\
+  & \word{332212401 202014113 022341044}\\[2pt]
+B & \word{024420141 201131410 140004240 014111212}\\
+  & \word{332030323 402212411 403341012}.
+\end{tabular}
+\end{center}
+
+\paragraph{Length ten over five symbols.}
+Use the span of \word{1231211100}, \word{1110014010} and
+\word{0001111001} as the 125-word core. The sum of the first and third
+rows is $s=\word{1232322101}$. For each representative $w_i$ below,
+include all five words $w_i+ts$, $t\in\F_5$.
+\begin{center}
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+0 & \word{0114110000} & 1 & \word{3023010120} & 2 & \word{0343023410}\\
+3 & \word{1021133240} & 4 & \word{3003002030} & 5 & \word{4342210210}
+\end{tabular}
+\end{center}
+The six orbits are disjoint from one another and the core. Their union
+adds 30 words. The core alone leaves 1000 words uncovered at radius five.
+
+\begin{proof}[Computational proof of Theorem~\ref{thm:cover}]
+Initialize $D_0(x)=0$ on $C$ and $D_0(x)=n+1$ elsewhere. In step $i$
+replace every value in each coordinate-$i$ fibre by
+\[
+ D_i(x)=\min\bigl(D_{i-1}(x),\ 1+\min_{y:\,y_j=x_j\ (j\ne i)}D_{i-1}(y)\bigr).
+\]
+Inductively this gives the least cost of changing only the first $i$
+coordinates to reach a centre, with $n+1$ denoting impossibility. Thus
+$D_n=d(\cdot,C)$. A second computation starts at each centre and changes
+strictly increasing lists of coordinate indices. For a word at distance
+$j\le R$ from that centre, the differing indices and new letters specify
+exactly one visit. Keeping the smallest visit depth gives the same counts
+through $R$. Both computations give Table~\ref{tab:counts}. Each row
+sums to $q^n$ and has a positive final entry. The number at distance two
+is invariant under any isometry; the entries 140725 and 140798 differ.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Code & 0 & 1 & 2 & 3 & 4 & 5\\
+\midrule
+Three cosets & 192 & 5760 & 71808 & 423232 & 547584 & 0\\
+Four cosets & 2500 & 110000 & 2177500 & 21260000 & 25278125 & 0\\
+A & 247 & 8892 & 140725 & 997980 & 805281 & 0\\
+B & 247 & 8892 & 140798 & 998662 & 804526 & 0\\
+Six extra orbits & 155 & 6200 & 111510 & 1131370 & 5368380 & 3148010\\
+\bottomrule
+\end{tabular}
+\caption{Number of words at each minimum distance from the code.}
+\label{tab:counts}
+\end{table}
+
+\section{How many centres must a repair use?}
+
+\begin{lemma}\label{lem:weight}
+Fix a set $P$ of centres. Assign nonnegative integer weights $w(x)$ only
+to words outside its radius-$R$ balls. Let $W=\sum_x w(x)$ and let
+$M>0$ bound the weight in any radius-$R$ ball. Every completion of $P$
+needs at least $\lceil W/M\rceil$ additional centres.
+\end{lemma}
+\begin{proof}
+Every word of positive weight must lie in a new ball. Summing the
+weights in the new balls counts each such word at least once and gives
+at most $M$ times the number of new centres.
+\end{proof}
+
+For the common 240-word set, the 40 missing words form eight lines of
+direction $h$. In the order
+\begin{center}\ttfamily
+110001220\quad 302214410\quad 443322010\quad 210304220\\
+140032100\quad 011420110\quad 140300310\quad 001341440
+\end{center}
+give every word on the third and eighth lines weight two and the others
+weight one. The weight is 50. Enumerating all ball centres gives a maximum
+of 8. Six balls therefore fall short; each seven-word tail attains the
+minimum.
+
+\begin{theorem}\label{thm:trade}
+Keep the length-ten quinary core and delete the orbits with labels in $J$.
+If $J$ is any singleton, any pair, or one of
+\[
+ 023,\quad024,\quad034,\quad035,\quad234,\quad235,\quad345,
+\]
+then any repair needs at least $5|J|$ centres. Here $023$ denotes
+$\{0,2,3\}$, and similarly for the other triples. The repair centres
+need not respect the translation symmetry.
+\end{theorem}
+\begin{proof}[Proof with finite certificates]
+For each $J$, the file \word{duals.json} lists a weight for each selected
+line parallel to $s$. Give all five points on that line the indicated
+weight, and every other word weight zero. Check each selected point
+against all retained centres. None lies within distance five of any of
+them. For each possible new centre, sum the weights at distance at most
+five and take the maximum $M$. The check over all $5^{10}$ centres gives
+$(5|J|-1)M<W\le5|J|M$ in all 28 cases. For instance, deleting $345$
+leaves 400 words uncovered, and $14\cdot992=13888<13895=W$.
+Lemma~\ref{lem:weight} gives the lower bound. Restoring the deleted
+orbits attains it.
+
+A second check enumerates the centres covering each weighted word, with
+the first coordinate of the centre fixed at zero. Every orbit of centres
+meets this slice once because $s_1=1$. Translation by $s$ preserves both
+the weights and the distance, so the score is constant on each orbit.
+The two checks agree on the maximum, the number attaining it and the
+sum of all scores.
+\end{proof}
+
+Keeping additional old centres cannot lower the minimum total size.
+Consequently the theorem also covers deletion of an arbitrary nonempty
+subset of the five words on each touched orbit. This accounts for
+$6\cdot31+15\cdot31^2+7\cdot31^3=223138$ deletion patterns. A cover
+with at most 154 words that retains the core must change at least three
+orbits. The theorem leaves 13 of the 20 triples undecided.
+
+\section{The induced path}
+
+A snake is an induced path in a binary cube: consecutive vertices differ
+in one coordinate and nonconsecutive vertices have distance at least two
+\cite{abbott}. We count edges. The search started from a 2950-edge path
+in dimension 13, credited in the input record to kgrey (EinsteinArena
+submission 2779). We placed copies in the two layers of the 14-cube,
+changed one coordinate in the second copy, cut out conflicting segments
+and joined the retained pieces. Reconnecting two separated intervals
+added four edges to a 5866-edge intermediate path.
+
+\begin{theorem}
+The 14-cube contains an induced path of length at least 5870.
+\end{theorem}
+\begin{proof}[Proof by transition certificate]
+Start at zero. Each symbol of \word{snake14.txt}, ignoring whitespace,
+flips one bit, with \word{0} through \word{9} and \word{a} through
+\word{d} denoting positions 0 through 13. The 5870 flips produce 5871
+distinct vertices including the start. At every vertex, checking all
+14 bit flips finds no path neighbour except the preceding or following
+vertex when present. Independently, recomputing coordinate parities and
+comparing all $\binom{5871}{2}=17231385$ pairs gives distance one exactly
+for consecutive positions. Both tests use the final sequence alone.
+\end{proof}
+
+\section{Scope of the replay}
+
+The supplementary program \word{verify\_all.py} regenerates the coset
+codes and fixed sets, checks the explicit lists, and runs the two distance
+computations. It compares the 1000 residual words of the length-ten core
+with the assignment table in \word{Certificates.lean}. The Lean kernel
+checks the table lengths, each assigned distance bound and the implication
+from completeness of that table to coverage. It also checks the weighted
+counting arguments for the two prefix sizes and a separate coordinate
+slice criterion. The finite programs establish completeness and the
+numerical caps. Neither the induced-path computation nor the full ambient
+space scans are formalized in Lean. None of these checks proves that a
+smaller unrestricted code or a longer induced path is impossible.
+
+\begin{thebibliography}{9}
+\bibitem{hamming}
+R. W. Hamming, Error detecting and error correcting codes,
+\emph{Bell System Technical Journal} \textbf{29} (1950), no.~2, 147--160.
+\href{https://doi.org/10.1002/j.1538-7305.1950.tb00463.x}{doi:10.1002/j.1538-7305.1950.tb00463.x}.
+\bibitem{keri}
+G. K\'eri and P. R. J. \"Osterg\aa rd, Bounds for covering codes over large alphabets,
+\emph{Designs, Codes and Cryptography} \textbf{37} (2005), no.~1, 45--60.
+\href{https://doi.org/10.1007/s10623-004-3804-8}{doi:10.1007/s10623-004-3804-8}.
+\bibitem{abbott}
+H. L. Abbott and M. Katchalski, On the snake in the box problem,
+\emph{Journal of Combinatorial Theory, Series B} \textbf{45} (1988), no.~1, 13--24.
+\href{https://doi.org/10.1016/0095-8956(88)90051-2}{doi:10.1016/0095-8956(88)90051-2}.
+\end{thebibliography}
+\end{document}

@@ -1,9 +1,0 @@
-constant: snake-in-the-box-14
-bound: lower
-value: 5870
-kind: witness
-witness:
-  format: transitions
-  file: snake-in-the-box-14-lower-5870.txt
-date: '2026-12-27'
-notes: Induced path length in edges; transitions are zero-based.

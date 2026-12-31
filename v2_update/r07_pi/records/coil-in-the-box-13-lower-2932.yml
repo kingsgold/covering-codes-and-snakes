@@ -1,9 +1,0 @@
-constant: coil-in-the-box-13
-bound: lower
-value: 2932
-kind: witness
-witness:
-  format: transitions
-  file: coil-in-the-box-13-lower-2932.txt
-date: '2026-12-27'
-notes: Induced cycle with closing edge.

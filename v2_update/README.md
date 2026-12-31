@@ -1,31 +1,68 @@
-# Covering Codes and Snake-in-the-Box Records (v2.0: K5(11,4)<=2500, K4(10,4)<=192, K5(9,4)<=247, K5(10,5)<=155, Snake-14>=5870, 28 Dual Bounds)
+# Four covering bounds and a 5870-edge induced path
 
-**Author:** Zining Li (`Independent Researcher`, GitHub: `@kingsgold`)  
-**Target Repository:** <https://github.com/kingsgold/covering-codes-and-snakes>  
-**Release:** `v2.0.0` (`2026-12-31`)  
-**License:** MIT (code) / CC-BY-4.0 (documentation and certificates)  
+Zining Li, Independent Researcher. Verification supplement, version 2.0.0.
 
-## Summary of Verified Results
+## Replay
 
-Version 2.0.0 upgrade adding audited witness codes, dual lower bounds, and pure-Init Lean 4.36.0 proofs beyond v1.0.0:
-- **K_5(11, 4) <= 2,500** (`r07_pi`, superseding 2,750 and Keri 3,125)
-- **K_4(10, 4) <= 192** (`r07_pi`, -16 vs 208; 4-way verified over all 1,048,576 words)
-- **snake-14 >= 5,870** (`r07_pi`, +4 edges vs r06)
-- **K_5(9, 4) <= 247** (`r08_codex`, two inequivalent 247-word codes covering 1,953,125 words, plus `FixedPrefix.lean`)
-- **K_5(10, 5) <= 155** (`r12_codex`, 125-word linear core + six 5-word orbits covering all 9,765,625 words, `Cover.lean`)
-- **28 fixed-prefix dual lower bounds for K_5(10, 5)** (`r13_codex`): keeping the 125-word core, reaching <= 154 words requires modifying at least 3 of the 6 attached orbits (6/6 1-orbit, 15/15 2-orbit, and 7/20 3-orbit exclusions).
+Use a 64-bit system with Python 3.10 or later (standard library), a C++17
+compiler named `c++`, and the official Lean 4.36.0 distribution including
+`leanchecker`. The file `lean-toolchain` pins this version. Put the actual
+Lean binary directory, not a toolchain installer, on the clean path. From
+this directory with that version installed in elan:
 
-## Honest Scope & Open Boundaries
+```sh
+BIN=$(dirname "$(elan which lean)")
+env -i PATH="$BIN:/usr/bin:/bin" python3 -I -B verify_all.py
+```
 
-All lower bounds in r08/r13 are conditional on the stated fixed prefixes/cores; global optimality of K_5(10,5)=155 and K_5(9,4)=247 remains open.
+Alternatively replace `$BIN` with the binary directory of an unpacked Lean
+4.36.0 release. No downloads, GPU, Python packages, prior build or search are
+needed. The verifier compiles into a temporary directory. It prints JSON lines
+and exits successfully only after the last line reports `complete` and
+`all_passed: true`. Allow time for the single fresh replay of Init and the
+proofs. An interrupted replay does not certify the package.
 
-## Hygiene & Cold-Audit Record
+## Inputs and claims
 
-- Packaged clean source/certificate files: `362` (2,066,037 bytes uncompressed; `8` `.lean` files scanned).
-- Privacy/internal-path hits: `0` | Compiled binary hits: `0` | Forbidden Lean token hits (`sorry`/`admit`/`native_decide`/`axiom`): `0`.
-- Local standalone check on staged bundle: `SYNTAX_AND_JSON_PASS` (`py_checked=80 err=0, json_checked=13 err=0; upstream cold audit receipts all_passed=True.`).
-- Lean 4.36.0 / 4.37.1 proofs were previously cold-checked with `lean --trust=0` / `leanchecker -v` in isolated single-core verification runs.
+- `certificates/q4-10.txt` gives 192 explicit four-symbol words of length 10
+  and radius 4. The verifier rebuilds three cosets over the field of order
+  four. The two-bit symbols add by XOR, not addition modulo four.
+- `q5-11.txt` contains four generator rows followed by four coset representatives.
+  Their union has 2500 words of length 11 and radius 4.
+- `q5-9a.txt` and `q5-9b.txt` contain two codes of length 9 and radius 4,
+  with 247 words each. Different distance distributions rule out an isometry.
+  With the specified 240-word subset fixed, `fixed240.tsv` certifies that
+  seven more centres are necessary.
+- `q5-10.txt` contains 155 words of length 10 and radius 5. The six
+  representatives in `duals.json` define the orbit labels, numbered from zero.
+  Each line weight applies to all five translates by `1232322101`. A case
+  removes the listed orbits and fixes every other centre. The 28 certificates
+  bound repairs for these particular fixed sets, not arbitrary codes.
+- `snake14.txt` records 5870 coordinate flips starting at zero. Digits are
+  `0` through `9`, then `a` through `d`; whitespace has no meaning. The search
+  started from a length-2950 path credited to kgrey, EinsteinArena submission
+  2779, and changed the two-layer lift. Only the final path is needed here.
 
-## Reproduction
+`distance.cpp` finds nearest-centre distances by a coordinate transform.
+`balls_full.cpp` enumerates changed coordinates and symbols instead. Both
+scan the full space and must agree on every distance count through the
+claimed radius and the number of misses. A mathematical coverage failure
+returns 2, a malformed input returns 3. The test suite deletes a word from
+each code, corrupts the path in two ways, increases an orbit weight and
+changes the conclusion of a Lean proof. The expected failures are part of
+the run. `score.cpp` computes weighted scores over the entire length-10
+space; `balls.cpp` counts balls on a transversal of a translation action.
 
-Inspect the per-round subdirectories included here and run their included verification scripts (Python 3 / C++17 / Lean 4.36.0+ as applicable). No proprietary datasets, internal paths, pre-built binaries, or external API keys are required.
+`Certificates.lean` imports only Init. It proves the weighted counting
+implications, a coordinate-slice lemma, and that the listed patch reaches
+the listed residual words and combines with the core under a completeness
+hypothesis. The executable checks that hypothesis and the numerical score
+caps. The coverage and path scans are not Lean theorems. The recursion and
+heartbeat settings in the file raise elaboration limits for the explicit
+lists and arithmetic. The verifier compiles with `lean -j1 --trust=0`,
+checks the dependencies reported for six declarations and runs
+`leanchecker --fresh -v Certificates`. No global optimality claim follows.
+
+Code: MIT (see `LICENSE`). Documentation and original certificates:
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution of
+prior work is unchanged.
