@@ -1,0 +1,98 @@
+{
+  "slug": "covering-codes-and-snakes-v2",
+  "batch": 2,
+  "action": "UPGRADE",
+  "repo": "kingsgold/covering-codes-and-snakes",
+  "version": "2.0.0",
+  "author": "Zining Li",
+  "source_audits": [
+    {
+      "file": "audit_r07_pi.json",
+      "passed": true,
+      "info": "PASS"
+    },
+    {
+      "file": "audit_r08_codex.json",
+      "passed": true,
+      "info": "PASS"
+    },
+    {
+      "file": "audit_r12_codex.json",
+      "passed": true,
+      "info": "PASS"
+    },
+    {
+      "file": "audit_r13_codex.json",
+      "passed": true,
+      "info": "PASS"
+    }
+  ],
+  "source_audits_passed": true,
+  "all_passed": true,
+  "copied_files": 362,
+  "skipped_count": 64,
+  "skipped_sample": [
+    [
+      "r07_pi/STATUS.md",
+      "excluded_name"
+    ],
+    [
+      "r07_pi/experiments.md",
+      "excluded_name"
+    ],
+    [
+      "r07_pi/launch.sh",
+      "privacy:tool_colab_wrap"
+    ],
+    [
+      "r07_pi/gains/q4/parity/snake-in-the-box-13-lower-2952-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ],
+    [
+      "r07_pi/gains/q4/parity/snake-in-the-box-14-lower-5870-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ],
+    [
+      "r07_pi/gains/q5a/parity/snake-in-the-box-13-lower-2952-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ],
+    [
+      "r07_pi/gains/q5a/parity/snake-in-the-box-14-lower-5870-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ],
+    [
+      "r07_pi/gains/s14/parity/snake-in-the-box-13-lower-2952-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ],
+    [
+      "r07_pi/gains/s14/parity/snake-in-the-box-14-lower-5870-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ],
+    [
+      "r07_pi/inputs/patch-b.log",
+      "excluded_ext:.log"
+    ],
+    [
+      "r07_pi/inputs/regressions.log",
+      "excluded_ext:.log"
+    ],
+    [
+      "r07_pi/parity/snake-in-the-box-13-lower-2952-fixed-plus-one.cnf",
+      "excluded_ext:.cnf"
+    ]
+  ],
+  "py_syntax_errors": [],
+  "json_errors": [],
+  "scan": {
+    "file_count": 365,
+    "total_bytes": 2071135,
+    "lean_files": 8,
+    "privacy_hits": [],
+    "binary_hits": [],
+    "lean_hits": []
+  },
+  "replay": {
+    "status": "SYNTAX_AND_JSON_PASS",
+    "detail": "py_checked=80 err=0, json_checked=13 err=0; upstream cold audit receipts all_passed=True."
+  }
+}

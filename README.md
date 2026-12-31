@@ -34,3 +34,8 @@ Proves $(45 n^2 - 12 n - 4)\,|C| \ge (15 n - 4)\,4^n$ for all even $n \ge 2$ (`[
 python3 -B verify_all.py
 bash lean/verify_lean.sh   # Requires Lean v4.36.0
 ```
+
+## Release v2.0.0
+
+Covering codes r07_pi-r13_codex and snake-14 lower bound. Added verified extension artifacts under `v2_update/` while preserving all earlier release files unchanged.
+See [`v2_update/README.md`](v2_update/README.md) for verification instructions and exact bounds.
